@@ -89,7 +89,7 @@ func uptimeSeconds(h host) int {
 // the test is cut off, then checks that this program could update the box
 // in its turn. /tmp is not used: the box's units may not write there.
 func selfTest(attestation string) error {
-	fmt.Println(version)
+	fmt.Println(version + "-bad")
 	scratch, err := os.MkdirTemp("versions", "tmp-")
 	if err != nil {
 		return err
