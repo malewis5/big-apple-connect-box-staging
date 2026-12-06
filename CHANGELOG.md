@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.99.2](https://github.com/malewis5/big-apple-connect-box-staging/compare/v0.1.2...v0.99.2) (2026-12-06)
+
+
+### Miscellaneous Chores
+
+* **box:** staging release 0.99.2 ([2c2636c](https://github.com/malewis5/big-apple-connect-box-staging/commit/2c2636c6ce3b55f8b3d4d9a65b6428b2f2a6aac8))
+
 ## [0.1.2](https://github.com/malewis5/big-apple-connect-box/compare/v0.1.1...v0.1.2) (2026-12-05)
 
 
