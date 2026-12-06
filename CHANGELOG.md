@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.99.3](https://github.com/malewis5/big-apple-connect-box-staging/compare/v0.1.2...v0.99.3) (2026-12-06)
+
+
+### Features
+
+* **box:** run the program through the stable link and add the update unit ([2af5c2b](https://github.com/malewis5/big-apple-connect-box-staging/commit/2af5c2b02bdb3bde744c8a196f9e3577a323fbf0))
+
+
+### Bug Fixes
+
+* **box:** let the measuring account ping on any image ([e523c8d](https://github.com/malewis5/big-apple-connect-box-staging/commit/e523c8de4204f34987e5ffd3ee5539be30b7ade3))
+
+
+### Miscellaneous Chores
+
+* **box:** staging release 0.99.3 ([fc98835](https://github.com/malewis5/big-apple-connect-box-staging/commit/fc98835a7b7129f4cda4adeaf0e235e58522db16))
+
 ## [0.1.2](https://github.com/malewis5/big-apple-connect-box/compare/v0.1.1...v0.1.2) (2026-12-05)
 
 
