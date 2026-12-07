@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.99.6](https://github.com/malewis5/big-apple-connect-box-staging/compare/v0.1.2...v0.99.6) (2026-12-06)
+
+
+### Features
+
+* **box:** check in with the fleet page at the start of every update wake ([2c4f47f](https://github.com/malewis5/big-apple-connect-box-staging/commit/2c4f47f118db0268dee47c839cffecea2c6682f6))
+* **box:** fetch a release and verify it with Sigstore ([3439abe](https://github.com/malewis5/big-apple-connect-box-staging/commit/3439abe639108bc9bf848a63e444b8d2f3d15047))
+* **box:** have a new release test itself before the box switches to it ([c4d3768](https://github.com/malewis5/big-apple-connect-box-staging/commit/c4d3768bc98229c0dd514d2edaf69bd2f51565a3))
+* **box:** install a fetched release by flipping stable ([c475627](https://github.com/malewis5/big-apple-connect-box-staging/commit/c475627e0db0e54051ce172267db6068703933ff))
+* **box:** report the latest release with update --check ([b43793f](https://github.com/malewis5/big-apple-connect-box-staging/commit/b43793f9c456e7bbaaa32a0d5d4ea4a37c231913))
+* **box:** run the program through the stable link and add the update unit ([2af5c2b](https://github.com/malewis5/big-apple-connect-box-staging/commit/2af5c2b02bdb3bde744c8a196f9e3577a323fbf0))
+* **box:** send pings from the program, not the system's ping ([27e316f](https://github.com/malewis5/big-apple-connect-box-staging/commit/27e316fe8f93c9dbd30b3e9bb007270a84cc8260))
+
+
+### Bug Fixes
+
+* **box:** keep last_result to fixed phrases ([676fb78](https://github.com/malewis5/big-apple-connect-box-staging/commit/676fb780852aeb2055505950b0e4012bbf7ad626))
+* **box:** let the measuring account ping on any image ([e523c8d](https://github.com/malewis5/big-apple-connect-box-staging/commit/e523c8de4204f34987e5ffd3ee5539be30b7ade3))
+
+
+### Miscellaneous Chores
+
+* **box:** staging release 0.99.6, whose self-test fails on purpose ([32c8a52](https://github.com/malewis5/big-apple-connect-box-staging/commit/32c8a52326fa8324d0152edb911141878e6cd1ac))
+
 ## [0.1.2](https://github.com/malewis5/big-apple-connect-box/compare/v0.1.1...v0.1.2) (2026-12-05)
 
 
