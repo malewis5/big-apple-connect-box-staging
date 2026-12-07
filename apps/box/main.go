@@ -126,7 +126,7 @@ func selfTest() error {
 	if err := db.Close(); err != nil {
 		return err
 	}
-	return update.SelfTest(scratch, update.Repo{Name: repo, ID: repoID, OwnerID: ownerID}, version)
+	return update.SelfTest(scratch, update.Repo{Name: repo, ID: "1", OwnerID: ownerID}, version)
 }
 
 // checkUpdate prints the latest release and whether this program would
