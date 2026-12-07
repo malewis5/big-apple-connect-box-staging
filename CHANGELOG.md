@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.99.11](https://github.com/malewis5/big-apple-connect-box-staging/compare/v0.1.2...v0.99.11) (2026-12-07)
+
+
+### Features
+
+* **box:** check for a release at most once a day and remember the result ([769308c](https://github.com/malewis5/big-apple-connect-box-staging/commit/769308c5f3e516a865915ad61e241c7bb396ef39))
+* **box:** download a release and keep it only once it is verified ([50ee8ac](https://github.com/malewis5/big-apple-connect-box-staging/commit/50ee8accaacd7c62f4dc097afae18492bd0c4c73))
+* **box:** go back to the version before with update --rollback ([36118d9](https://github.com/malewis5/big-apple-connect-box-staging/commit/36118d9f53fe7af60c3e37bc1667f9a762e2f381))
+* **box:** have a new release prove it can update before the box switches to it ([e945801](https://github.com/malewis5/big-apple-connect-box-staging/commit/e94580123953f510a29e9b2bc6053576eb7e8ffa))
+* **box:** install a newer release by flipping the stable link ([4a4c7cf](https://github.com/malewis5/big-apple-connect-box-staging/commit/4a4c7cf6b3b87dfe20735767064066941952e863))
+* **box:** report the latest release with update --check ([b43793f](https://github.com/malewis5/big-apple-connect-box-staging/commit/b43793f9c456e7bbaaa32a0d5d4ea4a37c231913))
+* **box:** run the program through the stable link and add the update unit ([2af5c2b](https://github.com/malewis5/big-apple-connect-box-staging/commit/2af5c2b02bdb3bde744c8a196f9e3577a323fbf0))
+* **box:** send pings from the program, not the system's ping ([27e316f](https://github.com/malewis5/big-apple-connect-box-staging/commit/27e316fe8f93c9dbd30b3e9bb007270a84cc8260))
+* **box:** tell the fleet page a box is alive on every update wake ([49514c5](https://github.com/malewis5/big-apple-connect-box-staging/commit/49514c586bb73c71c145597aa2cae30fb4982148))
+* **box:** verify a release's attestation against the repository's name and ids ([8f95873](https://github.com/malewis5/big-apple-connect-box-staging/commit/8f958732ec2595334c58a05ca738cdd6d51edf97))
+
+
+### Bug Fixes
+
+* **box:** a self-test that shows nothing waits a day, like any failure ([372583e](https://github.com/malewis5/big-apple-connect-box-staging/commit/372583e842aceb23ef1edcc4c867a07e17b5b9bb))
+* **box:** check who a ping's reply is from, and drop a wording that can't be saved ([5bece2f](https://github.com/malewis5/big-apple-connect-box-staging/commit/5bece2f9b5c36d4b93e8f3e95f45f4085143d164))
+* **box:** cut the strings a speed-test server sends to 64 bytes ([a11750b](https://github.com/malewis5/big-apple-connect-box-staging/commit/a11750b0857ef1f67bfe0032785102f50626633a))
+* **box:** let the measuring account ping on any image ([e523c8d](https://github.com/malewis5/big-apple-connect-box-staging/commit/e523c8de4204f34987e5ffd3ee5539be30b7ade3))
+* **box:** read a redirect without a host, and add the version command ([6c8efc0](https://github.com/malewis5/big-apple-connect-box-staging/commit/6c8efc0a8b20869a02ae852bc64e2cf4a0481e8e))
+* **box:** repair a program that can't start, and bound the measuring units ([00b2eb8](https://github.com/malewis5/big-apple-connect-box-staging/commit/00b2eb87d4e9970d36e3f127064de7009022df19))
+* **box:** take from the three units what the program never needs ([673209f](https://github.com/malewis5/big-apple-connect-box-staging/commit/673209fcda18ddd50b25dc794acbcf8f9adfec56))
+* **box:** verify a release folder every time, not only when it is downloaded ([397fa76](https://github.com/malewis5/big-apple-connect-box-staging/commit/397fa76a21effae32025340f2b38ed42095eefc9))
+
+
+### Miscellaneous Chores
+
+* **box:** staging release 0.99.11, bad on purpose ([31b12bb](https://github.com/malewis5/big-apple-connect-box-staging/commit/31b12bbb59a96e90f4ea81b08deff1fb7d044e65))
+
 ## [0.1.2](https://github.com/malewis5/big-apple-connect-box/compare/v0.1.1...v0.1.2) (2026-12-05)
 
 
