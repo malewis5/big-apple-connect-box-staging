@@ -56,20 +56,46 @@ jobs:
         env:
           CGO_ENABLED: "0"
           VERSION: ${{ needs.release-please.outputs.tag_name }}
+          # Where boxes check in. For the real repository the address is
+          # written here, so it can only change through main. Any other
+          # repository (staging, a fork) uses its own variable.
+          CHECKIN_URL: ${{ github.repository == 'malewis5/big-apple-connect-box' && 'https://www.bigappleconnect.com/api/checkin' || vars.CHECKIN_URL }}
         run: |
+          # A space or a quote in the address would reach the linker as
+          # flags of its own, so only the characters of a plain address pass.
+          case $CHECKIN_URL in *[!A-Za-z0-9:/._-]*)
+            echo "CHECKIN_URL has a character a plain address can't have" >&2
+            exit 1 ;;
+          esac
           mkdir -p dist
           for target in linux/arm64 linux/amd64; do
             os=${target%/*} arch=${target#*/}
             name=big-apple-connect-box_${os}_${arch}
             GOOS=$os GOARCH=$arch go build -trimpath \
-              -ldflags "-X main.version=$VERSION" \
+              -ldflags "-s -w -X main.version=$VERSION \
+                -X main.repo=$GITHUB_REPOSITORY -X main.repoID=$GITHUB_REPOSITORY_ID \
+                -X main.ownerID=$GITHUB_REPOSITORY_OWNER_ID -X main.checkinURL=$CHECKIN_URL" \
               -o "dist/$name" .
             stage=$(mktemp -d)
             cp "dist/$name" "$stage/big-apple-connect-box"
-            cp deploy/install.sh deploy/*.service deploy/*.timer "$stage/"
+            cp deploy/* "$stage/"
             tar -czf "dist/$name.tar.gz" -C "$stage" .
             rm -rf "$stage"
           done
+          # Every release must print its own version. A box's update unit
+          # asks for it at each wake, and goes back to the program the box
+          # came with when nothing is printed: a release without it would
+          # be undone within the hour on every box. This also shows that
+          # the linker took the version it was given.
+          test "$(dist/big-apple-connect-box_linux_amd64 version)" = "$VERSION"
+      # The golden image holds this release's own arm64 program. It joins
+      # dist/ before the checksums are made, so it is checksummed, attested
+      # and uploaded like every other file.
+      - name: Build and check the golden image
+        run: |
+          image=dist/big-apple-connect-box_raspberry-pi.img.xz
+          sudo sh ../../image/build.sh dist/big-apple-connect-box_linux_arm64 "$image"
+          sudo sh ../../image/test.sh "$image"
       # The program's own license and notice, and the notices of everything
       # compiled into it, travel with every release. They are checksummed and
       # attested like the programs.
@@ -116,13 +142,13 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-checksums: dist/checksums.txt
-      - name: Verify both installation archives with the public bundle
+      - name: Verify the installation archives and the image with the public bundle
         env:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
           set -euo pipefail
-          for arch in arm64 amd64; do
-            gh attestation verify "dist/big-apple-connect-box_linux_${arch}.tar.gz" \
+          for file in dist/*.tar.gz dist/*.img.xz; do
+            gh attestation verify "$file" \
               --repo "$GITHUB_REPOSITORY" --bundle "$BUNDLE" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
               --source-ref refs/heads/main --source-digest "$GITHUB_SHA"
@@ -137,3 +163,14 @@ jobs:
           cp "$BUNDLE" dist/attestation.json
           gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+      # What every box does before it trusts a new version, done here first:
+      # the new program fetches this release as a box would, verifies it and
+      # installs it in a scratch folder. If it can't, no box will take this
+      # release. A published release can't be withdrawn, so the fix is a
+      # newer one, and this step is how someone finds out.
+      - name: Check that a box can take this release
+        run: |
+          set -euo pipefail
+          chmod +x dist/big-apple-connect-box_linux_amd64
+          cd "$(mktemp -d)"
+          "$GITHUB_WORKSPACE/dist/big-apple-connect-box_linux_amd64" selftest
